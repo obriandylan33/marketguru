@@ -1,0 +1,17 @@
+{
+  "products": [
+    {
+      "id": "51bde4dd-a9cc-4086-af2a-0874f432f2c6",
+      "name": "Breville Expresso machine",
+      "price": 300,
+      "description": "hi",
+      "images": [
+        "/img/f67e6706-5ca3-434c-8dba-ae6fc769d557.png",
+        "/img/f6c7e7d9-657a-46e8-8c6e-2a531e81e7f1.jpeg"
+      ],
+      "videos": []
+    }
+  ],
+  "homePostId": "51bde4dd-a9cc-4086-af2a-0874f432f2c6",
+  "lastUpdated": "2025-08-06T20:44:44.284Z"
+}

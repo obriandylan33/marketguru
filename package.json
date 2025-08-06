@@ -1,0 +1,19 @@
+{
+  "name": "simple-ecommerce",
+  "version": "1.0.0",
+  "description": "Simple e-commerce site for selling a single product",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "googleapis": "^155.0.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^7.0.5",
+    "uuid": "^9.0.1"
+  }
+}

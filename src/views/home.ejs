@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= product.name %> | Exclusive Design</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    
+    body {
+      background-color: #ffffff;
+      color: #222222;
+      overflow-x: hidden;
+    }
+    
+    /* Typography */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 300;
+      letter-spacing: -0.5px;
+      margin-bottom: 1rem;
+    }
+    
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: background-color 0.3s ease;
+    }
+    
+    header.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #000;
+      text-decoration: none;
+    }
+    
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+    
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: #000;
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      width: 50%;
+      padding-left: 5%;
+      z-index: 2;
+    }
+    
+    .hero-image {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 65%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .hero-image img, .hero-image video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.8s ease;
+    }
+    
+    .tagline {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s forwards 0.2s;
+    }
+    
+    .product-title {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s forwards 0.4s;
+    }
+    
+    .product-description {
+      max-width: 500px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s forwards 0.6s;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 15px 40px;
+      background-color: #000;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s forwards 0.8s;
+    }
+    
+    .cta-button:hover {
+      background-color: #333;
+      transform: translateY(-3px);
+    }
+    
+    /* Product Features */
+    .features {
+      padding: 100px 0;
+      background-color: #f9f9f9;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    
+    .feature {
+      text-align: center;
+      padding: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    .feature.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    /* Product Gallery */
+    .gallery {
+      padding: 100px 0;
+    }
+    
+    .gallery-title {
+      text-align: center;
+      margin-bottom: 50px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    
+    .gallery-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      height: 300px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    .gallery-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .gallery-item img, .gallery-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img, .gallery-item:hover video {
+      transform: scale(1.05);
+    }
+    
+    /* Call to Action */
+    .cta {
+      padding: 150px 0;
+      text-align: center;
+      background-color: #000;
+      color: #fff;
+    }
+    
+    .cta h2 {
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    
+    .cta h2.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .cta-button-light {
+      display: inline-block;
+      padding: 15px 40px;
+      background-color: transparent;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      border: 1px solid #fff;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    
+    .cta-button-light.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .cta-button-light:hover {
+      background-color: #fff;
+      color: #000;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 50px 0;
+      background-color: #f9f9f9;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    
+    .footer-column {
+      flex: 1;
+      min-width: 200px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-column h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-column a {
+      text-decoration: none;
+      color: #666;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-column a:hover {
+      color: #000;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 30px;
+      border-top: 1px solid #eee;
+      color: #666;
+    }
+    
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+    
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s forwards;
+    }
+    
+    /* Video Indicator */
+    .video-indicator {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+    
+    /* Mobile Menu Toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: #000;
+      transition: all 0.3s ease;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+      
+      h2 {
+        font-size: 2rem;
+      }
+      
+      .hero-content {
+        width: 60%;
+      }
+      
+      .hero-image {
+        width: 60%;
+      }
+      
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      .menu-toggle {
+        display: flex;
+      }
+      
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: white;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 80px 20px 20px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+      }
+      
+      nav.active {
+        right: 0;
+      }
+      
+      nav a {
+        margin: 10px 0;
+        font-size: 1.2rem;
+      }
+      
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+      
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      
+      .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+      
+      .hero {
+        flex-direction: column;
+        height: auto;
+      }
+      
+      .hero-content {
+        width: 100%;
+        padding: 120px 20px 40px;
+        text-align: center;
+      }
+      
+      .product-description {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+      
+      .hero-image {
+        position: relative;
+        width: 100%;
+        height: 50vh;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+      
+      .footer-content {
+        flex-direction: column;
+      }
+      
+      .footer-column {
+        margin-bottom: 30px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      h3 {
+        font-size: 1.5rem;
+      }
+      
+      .hero-content {
+        padding: 100px 15px 30px;
+      }
+      
+      .hero-image {
+        height: 40vh;
+      }
+      
+      .cta-button, .cta-button-light {
+        padding: 12px 30px;
+        font-size: 0.8rem;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+      
+      .gallery-item {
+        height: 200px;
+      }
+      
+      .cta {
+        padding: 80px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <a href="/" class="logo">EXCLUSIVE</a>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="mobileNav">
+      <a href="/">Home</a>
+      <a href="/checkout">Shop Now</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="tagline">Discover Excellence</div>
+      <h1 class="product-title"><%= product.name %></h1>
+      <p class="product-description"><%= product.description %></p>
+      <a href="/checkout" class="cta-button">Shop Now</a>
+    </div>
+    <div class="hero-image">
+      <% if (product.images && product.images.length > 0) { %>
+        <img src="<%= product.images[0] %>" alt="<%= product.name %>" id="hero-media">
+      <% } else if (product.videos && product.videos.length > 0) { %>
+        <video autoplay muted loop id="hero-media">
+          <source src="<%= product.videos[0] %>" type="video/mp4">
+        </video>
+      <% } else { %>
+        <div style="background-color: #f0f0f0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+          <p>No image available</p>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature" data-delay="0">
+          <div class="feature-icon">✨</div>
+          <h3>Premium Quality</h3>
+          <p>Crafted with the finest materials for exceptional durability and style.</p>
+        </div>
+        <div class="feature" data-delay="200">
+          <div class="feature-icon">🌿</div>
+          <h3>Sustainable Design</h3>
+          <p>Created with respect for the environment and future generations.</p>
+        </div>
+        <div class="feature" data-delay="400">
+          <div class="feature-icon">🎨</div>
+          <h3>Unique Style</h3>
+          <p>Stand out with a design that makes a bold statement in any space.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container">
+      <h2 class="gallery-title">Explore <%= product.name %></h2>
+      <div class="gallery-grid">
+        <% if (product.images && product.images.length > 0) { %>
+          <% product.images.forEach((image, index) => { %>
+            <div class="gallery-item" data-delay="<%= index * 100 %>">
+              <img src="<%= image %>" alt="<%= product.name %> image <%= index + 1 %>">
+            </div>
+          <% }); %>
+        <% } %>
+        
+        <% if (product.videos && product.videos.length > 0) { %>
+          <% product.videos.forEach((video, index) => { %>
+            <div class="gallery-item" data-delay="<%= (product.images ? product.images.length : 0) * 100 + index * 100 %>">
+              <video muted loop>
+                <source src="<%= video %>" type="video/mp4">
+              </video>
+              <div class="video-indicator">▶</div>
+            </div>
+          <% }); %>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Experience <%= product.name %> Today</h2>
+      <a href="/checkout" class="cta-button-light">Shop Now</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>EXCLUSIVE</h3>
+          <p>Elevating design with unique, premium products that transform your space.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="/checkout">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping & Returns</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; <%= new Date().getFullYear() %> EXCLUSIVE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileNav.classList.toggle('active');
+        document.body.classList.toggle('menu-open');
+      });
+      
+      // Close menu when clicking outside
+      document.addEventListener('click', function(e) {
+        if (mobileNav.classList.contains('active') && 
+            !mobileNav.contains(e.target) && 
+            !menuToggle.contains(e.target)) {
+          menuToggle.classList.remove('active');
+          mobileNav.classList.remove('active');
+          document.body.classList.remove('menu-open');
+        }
+      });
+    }
+    
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          // If it's a video in gallery, play it
+          const video = entry.target.querySelector('video');
+          if (video) {
+            video.play();
+          }
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    // Observe all features
+    document.querySelectorAll('.feature').forEach(feature => {
+      observer.observe(feature);
+      // Add staggered delay
+      const delay = feature.getAttribute('data-delay');
+      if (delay) {
+        feature.style.transitionDelay = `${delay}ms`;
+      }
+    });
+    
+    // Observe gallery title
+    observer.observe(document.querySelector('.gallery-title'));
+    
+    // Observe gallery items
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      observer.observe(item);
+      // Add staggered delay
+      const delay = item.getAttribute('data-delay');
+      if (delay) {
+        item.style.transitionDelay = `${delay}ms`;
+      }
+    });
+    
+    // Observe CTA elements
+    observer.observe(document.querySelector('.cta h2'));
+    observer.observe(document.querySelector('.cta-button-light'));
+    
+    // Play/pause videos on click
+    document.querySelectorAll('.gallery-item video').forEach(video => {
+      video.addEventListener('click', function() {
+        if (video.paused) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+    });
+    
+    // Hero image parallax effect
+    const heroMedia = document.getElementById('hero-media');
+    if (heroMedia) {
+      window.addEventListener('scroll', function() {
+        const scrolled = window.scrollY;
+        heroMedia.style.transform = `translateY(${scrolled * 0.15}px)`;
+      });
+    }
+  </script>
+</body>
+</html>
